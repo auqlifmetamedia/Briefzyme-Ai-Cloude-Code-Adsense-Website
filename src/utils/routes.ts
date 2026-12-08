@@ -2,7 +2,7 @@
 // Format URL:  /{slug-kategori}/{slug-artikel}   |   /{slug-kategori}   |   /about-us, dst.
 import type { Article, CategoryItem } from '../types.ts';
 
-export const SITE_URL = 'https://briefzy.me';
+export const SITE_URL = 'https://briefzy.web.id';
 
 export type PageKey = 'about' | 'contact' | 'privacy' | 'terms' | 'dmca';
 

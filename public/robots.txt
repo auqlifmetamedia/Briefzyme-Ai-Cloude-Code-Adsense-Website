@@ -33,5 +33,5 @@ Disallow: /admin
 Disallow: /administrator
 
 # Canonical XML Sitemap, RSS feed and AI-readable site map
-Sitemap: https://briefzy.me/sitemap.xml
-Sitemap: https://briefzy.me/feed.xml
+Sitemap: https://briefzy.web.id/sitemap.xml
+Sitemap: https://briefzy.web.id/feed.xml

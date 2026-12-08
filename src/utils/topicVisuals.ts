@@ -1732,7 +1732,7 @@ function buildDomainScreenshotSpec(domain: TopicDomain, palette: DomainPalette, 
       // ai-prompts, remote-team, burnout-focus, freelance-web, general
       return {
         windowTitle: `${palette.label} • Practical Execution & Review Workspace`,
-        addressBar: `https://workspace.briefzy.me/${domain}/${keyword.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 28)}`,
+        addressBar: `https://workspace.briefzy.web.id/${domain}/${keyword.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 28)}`,
         panelTitle: `Guided Walkthrough: ${kwLabel}`,
         callouts: [
           `1. Define explicit goal & input boundaries before running ${keyword}`,

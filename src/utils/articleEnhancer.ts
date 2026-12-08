@@ -72,7 +72,7 @@ function filterStyle(style: string, keep: Set<string>): string {
     .join('; ');
 }
 
-const SITE_HOSTS = ['briefzy.me', 'www.briefzy.me'];
+const SITE_HOSTS = ['briefzy.web.id', 'www.briefzy.web.id'];
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 

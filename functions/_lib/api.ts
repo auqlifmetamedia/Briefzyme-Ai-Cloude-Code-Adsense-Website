@@ -1209,7 +1209,7 @@ Return STRICT JSON:
       if (mode === 'chat') {
         const response = await aiClient.models.generateContent({
           model: 'gemini-4-hydrogen',
-          contents: `You are the Briefzy Editorial & SEO Copilot (briefzy.me). Give concise, practical advice on Google SEO, keyword structure, plain-English readability, E-E-A-T clarity, and topic-matched visuals/videos.
+          contents: `You are the Briefzy Editorial & SEO Copilot (briefzy.web.id). Give concise, practical advice on Google SEO, keyword structure, plain-English readability, E-E-A-T clarity, and topic-matched visuals/videos.
 User question/prompt: "${prompt || 'How can I make this article clearer and stronger for readers and search?'}"`,
         });
         return res.json({ success: true, mode: 'chat', reply: response.text, source: 'gemini' });
@@ -1646,7 +1646,7 @@ app.post('/api/youtube/search', async (req, res) => {
 // -------------------------------------------------------------
 let adsensePublisherId = 'pub-8492019382104928';
 let customAdsTxt = `# Google AdSense & Publisher Authorized Digital Sellers (ads.txt)
-# Domain: briefzy.me
+# Domain: briefzy.web.id
 # Official Authorized Digital Sellers Declaration
 google.com, pub-8492019382104928, DIRECT, f08c47fec0942fa0
 `;
@@ -1694,8 +1694,8 @@ Disallow: /admin
 Disallow: /administrator
 
 # Canonical XML Sitemap, RSS feed and AI-readable site map
-Sitemap: https://briefzy.me/sitemap.xml
-Sitemap: https://briefzy.me/feed.xml
+Sitemap: https://briefzy.web.id/sitemap.xml
+Sitemap: https://briefzy.web.id/feed.xml
 `;
   res.setHeader('Content-Type', 'text/plain; charset=utf-8');
   res.send(robotsTxt);
@@ -1703,7 +1703,7 @@ Sitemap: https://briefzy.me/feed.xml
 
 // GET /sitemap.xml - Dynamic XML sitemap for instant search indexing and AdSense audit
 app.get('/sitemap.xml', (_req, res) => {
-  const baseUrl = 'https://briefzy.me';
+  const baseUrl = 'https://briefzy.web.id';
   const currentDate = new Date().toISOString().split('T')[0];
 
   const standardPages = [
@@ -1738,9 +1738,9 @@ app.get('/api/adsense/config', (_req, res) => {
   res.json({
     publisherId: adsensePublisherId,
     customAdsTxt,
-    adsTxtUrl: 'https://briefzy.me/ads.txt',
-    robotsTxtUrl: 'https://briefzy.me/robots.txt',
-    sitemapUrl: 'https://briefzy.me/sitemap.xml',
+    adsTxtUrl: 'https://briefzy.web.id/ads.txt',
+    robotsTxtUrl: 'https://briefzy.web.id/robots.txt',
+    sitemapUrl: 'https://briefzy.web.id/sitemap.xml',
     isConfigured: !!adsensePublisherId && adsensePublisherId !== 'pub-8492019382104928',
   });
 });
@@ -1930,7 +1930,7 @@ app.post('/api/admin/images', async (req, res) => {
 app.get('/api/health', (_req, res) => {
   res.json({
     status: 'ok',
-    domain: 'briefzy.me',
+    domain: 'briefzy.web.id',
     geminiEnabled: !!aiClient,
     workersAIEnabled: !!getWorkersAI(),
     adminConfigured: !!getAdminToken() || ADMIN_OPEN_WHEN_UNSET,
@@ -1971,7 +1971,7 @@ app.post('/api/visitor/gemini/generate', async (req, res) => {
       model: 'gemini-4-hydrogen',
       contents: prompt,
       config: {
-        systemInstruction: systemInstruction || 'You are an intelligent, plain-English research companion for Briefzy (briefzy.me). Provide clear, practical analysis matched to the article topic.',
+        systemInstruction: systemInstruction || 'You are an intelligent, plain-English research companion for Briefzy (briefzy.web.id). Provide clear, practical analysis matched to the article topic.',
       },
     });
 

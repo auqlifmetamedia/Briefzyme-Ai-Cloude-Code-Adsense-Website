@@ -37,7 +37,7 @@ export default {
   async fetch(request: Request, env: any, ctx?: any): Promise<Response> {
     const url = new URL(request.url);
 
-    // IndexNow ownership file: https://briefzy.me/<key>.txt contains the key itself
+    // IndexNow ownership file: https://briefzy.web.id/<key>.txt contains the key itself
     const key = indexNowKey(env);
     if (url.pathname === `/${key}.txt`) {
       return new Response(key, { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=86400' } });

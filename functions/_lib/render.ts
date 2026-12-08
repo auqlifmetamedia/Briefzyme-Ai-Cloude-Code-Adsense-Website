@@ -137,11 +137,11 @@ ${footerNav(cats)}
       return `${FALLBACK_CSS}<main ${WRAP}>
 <h1>Privacy Policy</h1>
 <p><em>Last updated: October 13, 2026</em></p>
-<p><strong>Summary:</strong> Briefzy (briefzy.me) complies with the EU General Data Protection Regulation (GDPR), the California Consumer Privacy Act (CCPA), and Google AdSense Publisher Policies.</p>
+<p><strong>Summary:</strong> Briefzy (briefzy.web.id) complies with the EU General Data Protection Regulation (GDPR), the California Consumer Privacy Act (CCPA), and Google AdSense Publisher Policies.</p>
 <h2>1. Google AdSense &amp; third-party advertising</h2>
 <p>Briefzy displays ads served by Google AdSense and authorized third-party ad networks.</p>
 <ul>
-<li><strong>Third-party vendor cookies:</strong> Google and other vendors use cookies to serve ads based on a user's prior visits to briefzy.me or other sites.</li>
+<li><strong>Third-party vendor cookies:</strong> Google and other vendors use cookies to serve ads based on a user's prior visits to briefzy.web.id or other sites.</li>
 <li><strong>Opt-out:</strong> You may opt out of personalized advertising via <a href="https://adssettings.google.com" rel="noreferrer">Google Ads Settings</a> or <a href="https://www.aboutads.info" rel="noreferrer">www.aboutads.info</a>.</li>
 </ul>
 <h2>2. Information we collect</h2>
@@ -165,16 +165,16 @@ ${footerNav(cats)}
 <h2>6. Children's privacy (COPPA)</h2>
 <p>Briefzy does not knowingly collect personal information from children under 13. If you believe a child provided such information, contact us immediately.</p>
 <h2>Data controller</h2>
-<p>Briefzy (briefzy.me) — Attn: Privacy — <a href="mailto:privacy@briefzy.me">privacy@briefzy.me</a></p>
+<p>Briefzy (briefzy.web.id) — Attn: Privacy — <a href="mailto:privacy@briefzy.me">privacy@briefzy.me</a></p>
 ${footerNav(cats)}
 </main>`;
 
     case 'terms':
       return `<main ${WRAP}>
 <h1>Terms of Service</h1>
-<p><em>Last revised: October 13, 2026 — applies to briefzy.me and its syndication feeds.</em></p>
+<p><em>Last revised: October 13, 2026 — applies to briefzy.web.id and its syndication feeds.</em></p>
 <h2>1. Acceptance of terms</h2>
-<p>By reading content on Briefzy (briefzy.me), you agree to these Terms of Service. If you disagree, please discontinue use of the site.</p>
+<p>By reading content on Briefzy (briefzy.web.id), you agree to these Terms of Service. If you disagree, please discontinue use of the site.</p>
 <h2>2. Intellectual property &amp; syndication</h2>
 <p>Original articles, charts, infographics and branding on Briefzy belong to Briefzy and its contributors.</p>
 <ul>
@@ -194,19 +194,19 @@ ${footerNav(cats)}
       return `<main ${WRAP}>
 <h1>DMCA Copyright Notice</h1>
 <p>Digital Millennium Copyright Act (17 U.S.C. § 512) notification procedure.</p>
-<p>Briefzy (briefzy.me) respects the intellectual property rights of creators and content owners and responds to valid notices of alleged infringement.</p>
+<p>Briefzy (briefzy.web.id) respects the intellectual property rights of creators and content owners and responds to valid notices of alleged infringement.</p>
 <h2>Filing a notice of copyright infringement</h2>
 <p>If you believe content on Briefzy infringes your copyright, send a notice containing:</p>
 <ol>
 <li>A physical or electronic signature of the copyright owner or their authorized agent.</li>
 <li>Identification of the copyrighted work claimed to be infringed.</li>
-<li>Identification of the material claimed to be infringing, including the exact URL on briefzy.me.</li>
+<li>Identification of the material claimed to be infringing, including the exact URL on briefzy.web.id.</li>
 <li>Your contact information: name, address, phone number, and email.</li>
 <li>A statement of good-faith belief that the use is not authorized by the copyright owner, its agent, or the law.</li>
 <li>A statement, made under penalty of perjury, that the information in the notice is accurate.</li>
 </ol>
 <h2>Designated DMCA agent</h2>
-<p>Attn: Copyright — Briefzy (briefzy.me)<br>Email: <a href="mailto:dmca@briefzy.me">dmca@briefzy.me</a></p>
+<p>Attn: Copyright — Briefzy (briefzy.web.id)<br>Email: <a href="mailto:dmca@briefzy.me">dmca@briefzy.me</a></p>
 <p>We review valid takedown notices and act on them as soon as we reasonably can.</p>
 ${footerNav(cats)}
 </main>`;

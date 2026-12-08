@@ -23,7 +23,7 @@ export const TermsOfServicePage: React.FC = () => {
             1. Acceptance of Terms
           </h2>
           <p>
-            By accessing or reading content on <strong>Briefzy (briefzy.me)</strong>, you agree to comply with and be bound by these Terms of Service. If you disagree with any portion of these terms, please discontinue access to the platform immediately.
+            By accessing or reading content on <strong>Briefzy (briefzy.web.id)</strong>, you agree to comply with and be bound by these Terms of Service. If you disagree with any portion of these terms, please discontinue access to the platform immediately.
           </p>
         </section>
 
@@ -36,7 +36,7 @@ export const TermsOfServicePage: React.FC = () => {
           </p>
           <ul className="list-disc pl-5 space-y-2">
             <li>
-              <strong>Fair Use & Quotation:</strong> You may quote excerpts of up to 100 words, provided clear canonical attribution and a direct hyperlink to the original article on <code>https://briefzy.me</code> is maintained.
+              <strong>Fair Use & Quotation:</strong> You may quote excerpts of up to 100 words, provided clear canonical attribution and a direct hyperlink to the original article on <code>https://briefzy.web.id</code> is maintained.
             </li>
             <li>
               <strong>Prohibited Automated Scraping:</strong> Automated scraping, unauthorized bulk re-publishing, or feeding Briefzy proprietary datasets into unverified third-party commercial LLMs without written consent is strictly prohibited.

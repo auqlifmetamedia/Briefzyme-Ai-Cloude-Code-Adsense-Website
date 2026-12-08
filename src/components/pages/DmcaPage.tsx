@@ -19,7 +19,7 @@ export const DmcaPage: React.FC = () => {
 
       <div className="prose prose-slate dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6 text-sm md:text-base leading-relaxed">
         <p>
-          Briefzy (<strong>briefzy.me</strong>) respects the intellectual property rights of creators and content owners. We strictly adhere to the Digital Millennium Copyright Act of 1998 (DMCA). It is our policy to respond with urgency to notices of alleged infringement and remove non-compliant materials.
+          Briefzy (<strong>briefzy.web.id</strong>) respects the intellectual property rights of creators and content owners. We strictly adhere to the Digital Millennium Copyright Act of 1998 (DMCA). It is our policy to respond with urgency to notices of alleged infringement and remove non-compliant materials.
         </p>
 
         <section>
@@ -32,7 +32,7 @@ export const DmcaPage: React.FC = () => {
           <ol className="list-decimal pl-5 space-y-2">
             <li>A physical or electronic signature of a person authorized to act on behalf of the owner of the copyright.</li>
             <li>Identification of the copyrighted work claimed to have been infringed, or a representative list if multiple works are involved.</li>
-            <li>Identification of the material that is claimed to be infringing, including the exact URL slug on <code>briefzy.me</code>.</li>
+            <li>Identification of the material that is claimed to be infringing, including the exact URL slug on <code>briefzy.web.id</code>.</li>
             <li>Information reasonably sufficient to permit us to contact you (full legal name, physical address, telephone number, and email address).</li>
             <li>A statement that you have a good-faith belief that use of the material is not authorized by the copyright owner, its agent, or the law.</li>
             <li>A statement made under penalty of perjury that the information in the notification is accurate.</li>
@@ -46,7 +46,7 @@ export const DmcaPage: React.FC = () => {
           </h3>
           <div className="text-sm space-y-1 text-slate-600 dark:text-slate-400">
             <p><strong>Attn:</strong> Legal & Copyright Clearance Department</p>
-            <p><strong>Site:</strong> Briefzy (briefzy.me)</p>
+            <p><strong>Site:</strong> Briefzy (briefzy.web.id)</p>
             <p><strong>Email:</strong> <a href="mailto:dmca@briefzy.me" className="text-amber-500 font-semibold underline">dmca@briefzy.me</a></p>
             <p><strong>Turnaround SLA:</strong> We review valid takedown notices promptly and act on them as soon as we reasonably can.</p>
           </div>

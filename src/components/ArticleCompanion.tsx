@@ -63,7 +63,7 @@ export const ArticleCompanion: React.FC<ArticleCompanionProps> = ({
 
     if (hasKey) {
       // Call Gemini API using visitor's own key
-      const systemPrompt = `You are a world-class senior investigative research companion for Tier-1 publication Briefzy (briefzy.me). Your role is to answer reader inquiries regarding the article "${article.title}" with incisive, factual, articulate, executive-grade analysis in fluent English. When relevant, offer structured takeaways, tactical execution steps, or brief real-world business analogies.`;
+      const systemPrompt = `You are a world-class senior investigative research companion for Tier-1 publication Briefzy (briefzy.web.id). Your role is to answer reader inquiries regarding the article "${article.title}" with incisive, factual, articulate, executive-grade analysis in fluent English. When relevant, offer structured takeaways, tactical execution steps, or brief real-world business analogies.`;
 
       const userPrompt = `ARTICLE CONTEXT:
 Title: ${article.title}
