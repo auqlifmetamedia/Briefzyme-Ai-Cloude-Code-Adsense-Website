@@ -43,9 +43,9 @@ export const Footer: React.FC<FooterProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
           {/* Brand Column */}
           <div className="md:col-span-5 space-y-4">
-            <Logo size="lg" showDomain={true} />
+            <Logo size="lg" />
             <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
-              Briefzy (<strong>briefzy.me</strong>) publishes practical, plain-English guides on AI tools, online privacy and security, everyday tech, and remote work.
+              Briefzy (<strong>briefzy.web.id</strong>) publishes practical, plain-English guides on AI tools, online privacy and security, everyday tech, and remote work.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-2 text-xs text-slate-400">
               <span className="flex items-center gap-1">
@@ -128,7 +128,7 @@ export const Footer: React.FC<FooterProps> = ({
               </button>
             </div>
             <p className="text-[11px] text-slate-500 pt-2 border-t border-slate-900">
-              AdSense Transparency: Advertisements on briefzy.me are served by certified Google AdSense ad units adhering to Better Ads Standards.
+              AdSense Transparency: Advertisements on briefzy.web.id are served by certified Google AdSense ad units adhering to Better Ads Standards.
             </p>
           </div>
         </div>
@@ -136,7 +136,7 @@ export const Footer: React.FC<FooterProps> = ({
         {/* Bottom Copyright */}
         <div className="mt-12 pt-6 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <div>
-            © 2026 Briefzy (<strong>briefzy.me</strong>). All rights reserved.
+            © 2026 Briefzy (<strong>briefzy.web.id</strong>). All rights reserved.
           </div>
           <div className="text-[11px] text-slate-600 font-mono">
             Practical guides for everyday tech

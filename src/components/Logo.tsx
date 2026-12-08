@@ -2,13 +2,11 @@ import React from 'react';
 
 interface LogoProps {
   size?: 'sm' | 'md' | 'lg';
-  showDomain?: boolean;
   className?: string;
 }
 
 export const Logo: React.FC<LogoProps> = ({
   size = 'md',
-  showDomain = true,
   className = '',
 }) => {
   const iconSizes = {
@@ -21,12 +19,6 @@ export const Logo: React.FC<LogoProps> = ({
     sm: 'text-lg',
     md: 'text-2xl',
     lg: 'text-3xl',
-  };
-
-  const domainSizes = {
-    sm: 'text-[10px] px-1.5 py-0.2',
-    md: 'text-xs px-2 py-0.5',
-    lg: 'text-sm px-2.5 py-0.5',
   };
 
   return (
@@ -95,13 +87,6 @@ export const Logo: React.FC<LogoProps> = ({
         >
           BRIEF<span className="bg-gradient-to-r from-indigo-500 via-blue-500 to-cyan-400 bg-clip-text text-transparent">ZY</span>
         </span>
-        {showDomain && (
-          <span
-            className={`font-mono font-black uppercase tracking-wider rounded-lg bg-gradient-to-r from-indigo-500/10 to-cyan-500/10 text-indigo-600 dark:text-cyan-400 border border-indigo-500/20 dark:border-cyan-400/30 ${domainSizes[size]}`}
-          >
-            .ME
-          </span>
-        )}
       </div>
     </div>
   );

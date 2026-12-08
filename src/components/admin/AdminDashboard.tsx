@@ -1081,12 +1081,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           </div>
           <div>
             <h2 className="font-extrabold font-heading text-base text-slate-900 dark:text-white flex items-center gap-2">
-              <span className="tracking-wide">BRIEFZY.ME Studio</span>
+              <span className="tracking-wide">BRIEFZY Studio</span>
               <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
                 2FA Verified
               </span>
             </h2>
-            <div className="text-[11px] text-slate-400">Verified Domain: briefzy.me • Tier-1 Target Edition</div>
+            <div className="text-[11px] text-slate-400">Verified Domain: briefzy.web.id • Tier-1 Target Edition</div>
           </div>
         </div>
 
