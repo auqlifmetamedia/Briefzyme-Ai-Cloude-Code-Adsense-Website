@@ -67,7 +67,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
         {/* Brand Logo */}
         <div onClick={onNavigateHome}>
-          <Logo size="md" showDomain={true} />
+          <Logo size="md" />
         </div>
 
         {/* Center Categories (Desktop) */}
@@ -184,7 +184,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
             <span className="font-semibold text-slate-500">Briefzy</span>
-            <span className="font-mono text-slate-400">briefzy.me</span>
+            <span className="font-mono text-slate-400">briefzy.web.id</span>
           </div>
         </div>
       )}

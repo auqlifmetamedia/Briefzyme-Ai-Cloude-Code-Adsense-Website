@@ -30,7 +30,7 @@ import { GoogleMapsExplorer } from './components/GoogleMapsExplorer.tsx';
 import { PopularArticlesSidebar } from './components/PopularArticlesSidebar.tsx';
 import { translations } from './utils/translations.ts';
 import { getLocalizedArticle } from './utils/articleTranslator.ts';
-import { isLive } from './utils/publishState.ts';
+import { isLive, sortByPublishDateDesc } from './utils/publishState.ts';
 import { AdminGate } from './components/admin/AdminGate.tsx';
 import {
   articlePathOf, categoryPathOf, pagePath, resolveRoute, setCategoryRegistry, slugify, uniqueSlug, type PageKey,
@@ -399,7 +399,9 @@ export default function App({ remote = null }: { remote?: RemoteContent | null }
 
   // Filtered stories for main feed
   // Public feed only loads published live articles (not drafts or future scheduled).
-  const liveArticles: Article[] = articles.filter((a: Article) => isLive(a));
+  // Diurutkan dari yang TERBARU diterbitkan, supaya halaman depan selalu
+  // menampilkan artikel terbaru dulu (bukan urutan tertua dari koleksi).
+  const liveArticles: Article[] = sortByPublishDateDesc(articles.filter((a: Article) => isLive(a)));
 
   const localizedLiveArticles = useMemo<Article[]>(() => {
     if (lang === 'en') return liveArticles;
@@ -411,7 +413,9 @@ export default function App({ remote = null }: { remote?: RemoteContent | null }
     return art.category === currentCategory;
   });
 
-  const heroArticle: Article | undefined = localizedLiveArticles.find((a: Article) => a.featured) || localizedLiveArticles[0];
+  // Hero = artikel terbaru yang sudah terbit (bukan lagi artikel "featured"
+  // lama dari Oktober — halaman depan harus menampilkan yang terbaru).
+  const heroArticle: Article | undefined = localizedLiveArticles[0];
   const gridArticles: Article[] = filteredArticles.filter((a: Article) => a.id !== heroArticle?.id);
 
   // Article selection helper
