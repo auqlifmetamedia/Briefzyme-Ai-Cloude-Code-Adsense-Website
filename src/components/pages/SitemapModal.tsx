@@ -45,7 +45,7 @@ export const SitemapModal: React.FC<SitemapModalProps> = ({
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <!-- Core Domain Entry -->
   <url>
-    <loc>https://briefzy.me/</loc>
+    <loc>https://briefzy.web.id/</loc>
     <lastmod>${today}</lastmod>
     <changefreq>hourly</changefreq>
     <priority>1.0</priority>
@@ -54,7 +54,7 @@ export const SitemapModal: React.FC<SitemapModalProps> = ({
 ${activeCategories
   .map(
     (cat) => `  <url>
-    <loc>https://briefzy.me/${cat.slug}</loc>
+    <loc>https://briefzy.web.id/${cat.slug}</loc>
     <lastmod>${today}</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -63,31 +63,31 @@ ${activeCategories
   .join('\n')}
   <!-- Mandatory AdSense & Compliance Pages -->
   <url>
-    <loc>https://briefzy.me/about-us</loc>
+    <loc>https://briefzy.web.id/about-us</loc>
     <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://briefzy.me/contact-us</loc>
+    <loc>https://briefzy.web.id/contact-us</loc>
     <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://briefzy.me/privacy-policy</loc>
+    <loc>https://briefzy.web.id/privacy-policy</loc>
     <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.50</priority>
   </url>
   <url>
-    <loc>https://briefzy.me/terms-of-service</loc>
+    <loc>https://briefzy.web.id/terms-of-service</loc>
     <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.50</priority>
   </url>
   <url>
-    <loc>https://briefzy.me/dmca</loc>
+    <loc>https://briefzy.web.id/dmca</loc>
     <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.50</priority>
@@ -147,7 +147,7 @@ ${articles
                 </span>
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                https://briefzy.me/sitemap.xml • Optimized for Googlebot & Google News Indexing
+                https://briefzy.web.id/sitemap.xml • Optimized for Googlebot & Google News Indexing
               </p>
             </div>
           </div>
@@ -228,7 +228,7 @@ ${articles
                 <div className="p-3 bg-slate-50 dark:bg-slate-800/40 flex items-center justify-between font-mono">
                   <div className="flex items-center gap-2">
                     <span className="font-bold text-amber-500">1.0</span>
-                    <span className="text-slate-900 dark:text-white font-medium">https://briefzy.me/</span>
+                    <span className="text-slate-900 dark:text-white font-medium">https://briefzy.web.id/</span>
                   </div>
                   <span className="text-slate-400">hourly • Main Hub</span>
                 </div>

@@ -188,7 +188,7 @@ ${steps
   .join('\n\n')}
 
 Execution Readiness: ${progressPct}% (${completedCount}/${steps.length} Steps Completed)
-Generated via Briefzy Editorial Intelligence (briefzy.me)`;
+Generated via Briefzy Editorial Intelligence (briefzy.web.id)`;
 
     navigator.clipboard.writeText(md);
     setIsCopied(true);

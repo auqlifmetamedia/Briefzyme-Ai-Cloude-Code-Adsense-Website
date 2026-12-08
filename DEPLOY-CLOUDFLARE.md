@@ -4,10 +4,10 @@ Frontend (React) = file statis di `dist/`. Backend `/api/*`, halaman ber-SEO, da
 Artikel, kategori, dan tim disimpan di **Cloudflare KV**, jadi artikel yang Anda terbitkan di dashboard langsung tampil untuk semua pengunjung dan Google.
 
 ## Format URL
-- Artikel: `https://briefzy.me/{slug-kategori}/{slug-artikel}` (contoh `/technology/autonomous-ai-agents-enterprise-adoption-2026`)
-- Kategori: `https://briefzy.me/{slug-kategori}`
+- Artikel: `https://briefzy.web.id/{slug-kategori}/{slug-artikel}` (contoh `/technology/autonomous-ai-agents-enterprise-adoption-2026`)
+- Kategori: `https://briefzy.web.id/{slug-kategori}`
 - Halaman: `/about-us`, `/contact-us`, `/privacy-policy`, `/terms-of-service`, `/dmca`
-- Sitemap otomatis: `https://briefzy.me/sitemap.xml` (selalu mengikuti artikel terbaru)
+- Sitemap otomatis: `https://briefzy.web.id/sitemap.xml` (selalu mengikuti artikel terbaru)
 - Slug kategori tidak boleh: `admin`, `api`, `about-us`, dan nama halaman di atas.
 
 ## 1. Push ke GitHub
@@ -44,15 +44,15 @@ Worker -> **Settings** -> **Variables and Secrets** -> **Add** (type **Secret**)
 Tanpa `ADMIN_TOKEN`, semua fitur admin sengaja **ditolak** (aman secara default). Secret langsung berlaku tanpa deploy ulang.
 
 ## 4. Pasang domain
-Worker -> **Settings** -> **Domains & Routes** -> **Add** -> **Custom domain** -> `briefzy.me` (dan `www.briefzy.me` bila perlu). Domain harus memakai DNS Cloudflare.
+Worker -> **Settings** -> **Domains & Routes** -> **Add** -> **Custom domain** -> `briefzy.web.id` (dan `www.briefzy.web.id` bila perlu). Domain harus memakai DNS Cloudflare.
 
 ## 6. Cek setelah live
-- `https://briefzy.me/` dan salah satu URL artikel terbuka
-- `https://briefzy.me/api/health` -> `geminiEnabled` sesuai harapan
-- `https://briefzy.me/sitemap.xml` berisi URL `/kategori/slug-artikel`
-- `https://briefzy.me/ads.txt` dan `/robots.txt` terbuka
+- `https://briefzy.web.id/` dan salah satu URL artikel terbuka
+- `https://briefzy.web.id/api/health` -> `geminiEnabled` sesuai harapan
+- `https://briefzy.web.id/sitemap.xml` berisi URL `/kategori/slug-artikel`
+- `https://briefzy.web.id/ads.txt` dan `/robots.txt` terbuka
 - URL yang tidak ada (mis. `/technology/ngawur`) menghasilkan 404 sungguhan
-- Buka `https://briefzy.me/admin` -> masukkan `ADMIN_TOKEN` -> dashboard terbuka
+- Buka `https://briefzy.web.id/admin` -> masukkan `ADMIN_TOKEN` -> dashboard terbuka
 
 ## Cara menerbitkan artikel
 **Otomatis (AI):** Dashboard -> pilih keyword/judul -> Auto Generate -> periksa -> **Publish**.
@@ -69,7 +69,7 @@ Worker -> **Settings** -> **Domains & Routes** -> **Add** -> **Custom domain** -
    Q: Pertanyaan kedua?
    A: Jawaban kedua.
    ```
-5. Klik **Publish**. Indikator "Tersimpan di server" muncul di kiri bawah; artikel langsung punya URL `briefzy.me/kategori/slug`.
+5. Klik **Publish**. Indikator "Tersimpan di server" muncul di kiri bawah; artikel langsung punya URL `briefzy.web.id/kategori/slug`.
 
 Slug dibuat dari judul bila dikosongkan, dan otomatis diberi akhiran `-2`, `-3` bila kembar.
 
@@ -91,7 +91,7 @@ Slug dibuat dari judul bila dikosongkan, dan otomatis diberi akhiran `-2`, `-3` 
 - Setelan AdSense dari dashboard tidak permanen; ubah `public/ads.txt` langsung.
 
 ## Cloudflare Web Analytics (gratis, tanpa cookie)
-1. Dashboard Cloudflare -> **Analytics & Logs** -> **Web Analytics** -> **Add a site** -> masukkan `briefzy.me`.
+1. Dashboard Cloudflare -> **Analytics & Logs** -> **Web Analytics** -> **Add a site** -> masukkan `briefzy.web.id`.
 2. Pilih **manual/JS snippet**; dari kode yang tampil, salin nilai `token` (deretan huruf dan angka di `data-cf-beacon`).
 3. Tambahkan secret `CF_BEACON_TOKEN` berisi token itu, lalu **Retry deployment**.
 4. Situs otomatis menyertakan skrip analytics (termasuk pindah halaman antar-artikel). Data muncul di dashboard dalam beberapa menit.

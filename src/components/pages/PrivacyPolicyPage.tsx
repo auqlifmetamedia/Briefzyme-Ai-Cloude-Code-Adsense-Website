@@ -19,7 +19,7 @@ export const PrivacyPolicyPage: React.FC = () => {
 
       <div className="prose prose-slate dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-6 text-sm md:text-base leading-relaxed">
         <div className="p-5 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-xs md:text-sm text-amber-900 dark:text-amber-200">
-          <strong>Key Summary:</strong> At Briefzy (<strong>briefzy.me</strong>), safeguarding user privacy and transparency in advertising is paramount. We comply strictly with the European Union General Data Protection Regulation (GDPR), California Consumer Privacy Act (CCPA), and Google AdSense Publisher Policies.
+          <strong>Key Summary:</strong> At Briefzy (<strong>briefzy.web.id</strong>), safeguarding user privacy and transparency in advertising is paramount. We comply strictly with the European Union General Data Protection Regulation (GDPR), California Consumer Privacy Act (CCPA), and Google AdSense Publisher Policies.
         </div>
 
         <section>
@@ -31,7 +31,7 @@ export const PrivacyPolicyPage: React.FC = () => {
           </p>
           <ul className="list-disc pl-5 space-y-2">
             <li>
-              <strong>Third-Party Vendor Cookies:</strong> Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to <em>briefzy.me</em> or other websites across the internet.
+              <strong>Third-Party Vendor Cookies:</strong> Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to <em>briefzy.web.id</em> or other websites across the internet.
             </li>
             <li>
               <strong>Google DART & Advertising Cookies:</strong> Google's use of advertising cookies enables it and its partners to serve relevant ads to our readers based on their visit to our sites and/or other sites on the Internet.
@@ -103,7 +103,7 @@ export const PrivacyPolicyPage: React.FC = () => {
 
         <div className="p-6 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs">
           <p className="font-semibold text-slate-900 dark:text-white mb-1">Data Controller Information:</p>
-          <p>Briefzy (briefzy.me) • Attn: Privacy</p>
+          <p>Briefzy (briefzy.web.id) • Attn: Privacy</p>
           <p>Email: privacy@briefzy.me</p>
         </div>
       </div>

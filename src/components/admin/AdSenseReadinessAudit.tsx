@@ -31,7 +31,7 @@ export const AdSenseReadinessAudit: React.FC<AdSenseReadinessAuditProps> = ({
 }) => {
   const [publisherId, setPublisherId] = useState('pub-8492019382104928');
   const [customAdsTxt, setCustomAdsTxt] = useState(
-    `# Google AdSense & Publisher Authorized Digital Sellers (ads.txt)\n# Domain: briefzy.me\n# Official Authorized Digital Sellers Declaration\ngoogle.com, pub-8492019382104928, DIRECT, f08c47fec0942fa0\n`
+    `# Google AdSense & Publisher Authorized Digital Sellers (ads.txt)\n# Domain: briefzy.web.id\n# Official Authorized Digital Sellers Declaration\ngoogle.com, pub-8492019382104928, DIRECT, f08c47fec0942fa0\n`
   );
   const [savedSuccess, setSavedSuccess] = useState(false);
   const [adsTxtSavedSuccess, setAdsTxtSavedSuccess] = useState(false);
@@ -558,7 +558,7 @@ export const AdSenseReadinessAudit: React.FC<AdSenseReadinessAuditProps> = ({
             </span>
             <h4 className="font-bold text-slate-900 dark:text-white">Connect Custom Domain</h4>
             <p className="text-slate-500 dark:text-slate-400 leading-relaxed">
-              Ensure <code className="text-amber-600 font-mono">briefzy.me</code> has valid SSL (HTTPS active) and resolves without redirection errors.
+              Ensure <code className="text-amber-600 font-mono">briefzy.web.id</code> has valid SSL (HTTPS active) and resolves without redirection errors.
             </p>
           </div>
 
@@ -568,7 +568,7 @@ export const AdSenseReadinessAudit: React.FC<AdSenseReadinessAuditProps> = ({
             </span>
             <h4 className="font-bold text-slate-900 dark:text-white">Submit XML Sitemap</h4>
             <p className="text-slate-500 dark:text-slate-400 leading-relaxed">
-              In Google Search Console, submit <code className="text-amber-600 font-mono">https://briefzy.me/sitemap.xml</code> to guarantee fast indexing of all 15+ articles.
+              In Google Search Console, submit <code className="text-amber-600 font-mono">https://briefzy.web.id/sitemap.xml</code> to guarantee fast indexing of all 15+ articles.
             </p>
           </div>
 

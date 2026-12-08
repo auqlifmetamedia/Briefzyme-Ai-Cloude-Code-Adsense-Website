@@ -499,7 +499,7 @@ export const CategoryManagementTab: React.FC<CategoryManagementTabProps> = ({
           <div className="p-3 rounded-2xl bg-slate-800/60 border border-slate-700/60">
             <div className="font-bold text-white mb-1">1. Clean Permalink Architecture</div>
             <p className="text-[11px] text-slate-400">
-              Every category generates a search-engine friendly permalink (e.g. <code className="text-amber-400 font-mono">briefzy.me/cybersecurity</code>) for rapid Googlebot crawling.
+              Every category generates a search-engine friendly permalink (e.g. <code className="text-amber-400 font-mono">briefzy.web.id/cybersecurity</code>) for rapid Googlebot crawling.
             </p>
           </div>
           <div className="p-3 rounded-2xl bg-slate-800/60 border border-slate-700/60">
