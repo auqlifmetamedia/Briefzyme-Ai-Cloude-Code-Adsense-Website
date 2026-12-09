@@ -120,6 +120,8 @@ export const AiAudioPlayer: React.FC<AiAudioPlayerProps> = ({
       de: { prefix: 'de', bcp47: 'de-DE' },
       fr: { prefix: 'fr', bcp47: 'fr-FR' },
       ja: { prefix: 'ja', bcp47: 'ja-JP' },
+      id: { prefix: 'id', bcp47: 'id-ID' },
+      ar: { prefix: 'ar', bcp47: 'ar-SA' },
     };
 
     const targetLang = langPrefixMap[lang] || langPrefixMap.en;

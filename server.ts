@@ -754,7 +754,7 @@ app.post('/api/seo/translate-article', async (req, res) => {
   if (!requireAdmin(req, res)) return;
   const { lang, article } = req.body || {};
   if (!TARGET_LANGS.includes(lang)) {
-    return res.status(400).json({ error: 'lang must be one of: es, de, fr, ja' });
+    return res.status(400).json({ error: 'lang must be one of: es, de, fr, ja, id, ar' });
   }
   if (!article || typeof article.content !== 'string' || !article.content.trim() || article.content.length > 400000) {
     return res.status(400).json({ error: 'article.content is required' });

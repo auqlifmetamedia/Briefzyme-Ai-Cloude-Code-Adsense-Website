@@ -303,6 +303,13 @@ export default function App({ remote = null }: { remote?: RemoteContent | null }
     localStorage.setItem('briefzy_dark_mode', String(darkMode));
   }, [darkMode]);
 
+  // Sync <html lang> and text direction with the selected language.
+  // Arabic is RTL; every other offered language is LTR.
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  }, [lang]);
+
   // Push notifications state
   const [notifications, setNotifications] = useState<PushNotification[]>([
     {

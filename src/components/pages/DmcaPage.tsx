@@ -47,7 +47,7 @@ export const DmcaPage: React.FC = () => {
           <div className="text-sm space-y-1 text-slate-600 dark:text-slate-400">
             <p><strong>Attn:</strong> Legal & Copyright Clearance Department</p>
             <p><strong>Site:</strong> Briefzy (briefzy.web.id)</p>
-            <p><strong>Email:</strong> <a href="mailto:dmca@briefzy.me" className="text-amber-500 font-semibold underline">dmca@briefzy.me</a></p>
+            <p><strong>Email:</strong> <a href="mailto:dmca@briefzy.web.id" className="text-amber-500 font-semibold underline">dmca@briefzy.web.id</a></p>
             <p><strong>Turnaround SLA:</strong> We review valid takedown notices promptly and act on them as soon as we reasonably can.</p>
           </div>
         </div>

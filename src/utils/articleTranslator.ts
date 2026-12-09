@@ -1,17 +1,46 @@
 import type { Article, Language } from '../types.ts';
 
+// All non-English locales the switcher offers. Every Record below must have
+// an entry for each of these, or getLocalizedArticle must tolerate a missing
+// one — a missing entry used to throw inside render and blank the whole page.
+export type NonEnLang = 'es' | 'de' | 'fr' | 'ja' | 'id' | 'ar';
+
 // In-memory cache for translated articles to avoid recomputing
 const translationCache: Record<string, Article> = {};
 
+// Strip HTML tags and count words, for a reading-time estimate when the
+// article has no readingTime stored (live data is not guaranteed to carry it).
+function stripHtmlToText(html: string): string {
+  return (html || '').replace(/<[^>]*>/g, ' ').replace(/&[a-z]+;/gi, ' ').replace(/\s+/g, ' ').trim();
+}
+
+// Localize "N min read". Never throws: when readingTime is missing or
+// unparseable, estimate from the article body (~200 words/minute).
+function localizeReadingTime(readingTime: string | undefined, content: string, lang: NonEnLang): string {
+  const match = (readingTime || '').match(/(\d+)/);
+  const minutes = match ? parseInt(match[1], 10) : Math.max(1, Math.ceil(stripHtmlToText(content).split(' ').filter(Boolean).length / 200));
+  switch (lang) {
+    case 'es': return `${minutes} min de lectura`;
+    case 'de': return `${minutes} Min. Lesezeit`;
+    case 'fr': return `${minutes} min de lecture`;
+    case 'ja': return `読了時間: 約${minutes}分`;
+    case 'id': return `${minutes} mnt baca`;
+    case 'ar': return `${minutes} دقائق قراءة`;
+  }
+}
+
 // Dictionary of common article titles & descriptions for high-fidelity native translation
-const MOCK_ARTICLE_LOCALIZATIONS: Record<string, Record<'es' | 'de' | 'fr' | 'ja', {
+// Curated per-article overrides. Partial on purpose: an article only needs
+// overrides for the locales it actually has; anything missing falls back to
+// the phrase-based translation below (which is why id/ar need no entry here).
+const MOCK_ARTICLE_LOCALIZATIONS: Record<string, Partial<Record<NonEnLang, {
   title: string;
   metaDescription: string;
   readingTime: string;
   keyTakeaways: string[];
   faqs?: { question: string; answer: string }[];
   contentReplacements?: [string | RegExp, string][];
-}>> = {
+}>>> = {
   'art-001': {
     es: {
       title: 'Cómo Escribir Mejores Prompts de IA: 9 Técnicas Efectivas para Cualquier Chatbot',
@@ -113,7 +142,7 @@ const MOCK_ARTICLE_LOCALIZATIONS: Record<string, Record<'es' | 'de' | 'fr' | 'ja
 };
 
 // General phrase and structural translation rules for dynamic HTML content
-const TRANSLATION_PATTERNS: Record<'es' | 'de' | 'fr' | 'ja', {
+const TRANSLATION_PATTERNS: Record<NonEnLang, {
   headings: [RegExp, string][];
   phrases: [RegExp, string][];
   metaPrefixes: {
@@ -353,13 +382,130 @@ const TRANSLATION_PATTERNS: Record<'es' | 'de' | 'fr' | 'ja', {
       minRead: '分で読了',
     },
   },
+  id: {
+    headings: [
+      [/Executive Summary & Analytical Thesis/gi, 'Ringkasan Eksekutif & Tesis Analitis'],
+      [/Macroeconomic Pressures & Legacy Stack Degradation/gi, 'Tekanan Makroekonomi & Degradasi Sistem Lama'],
+      [/Architectural Blueprint: The Four Pillars of Resilient Deployment/gi, 'Cetak Biru Arsitektur: Empat Pilar Penerapan yang Tangguh'],
+      [/Comparative Enterprise Benchmark: Legacy vs\. Modern Deployment/gi, 'Tolok Ukur Perusahaan: Penerapan Lama vs. Modern'],
+      [/Quantitative Unit Economics & Return on Capital/gi, 'Ekonomi Unit Kuantitatif & Imbal Hasil Modal'],
+      [/Operational Risk Governance & Global Regulatory Compliance/gi, 'Tata Kelola Risiko Operasional & Kepatuhan Regulasi Global'],
+      [/Phased 90-Day Implementation Blueprint/gi, 'Rencana Implementasi Bertahap 90 Hari'],
+      [/Strategic Horizons: 2026–2030 Market Outlook/gi, 'Cakrawala Strategis: Prospek Pasar 2026–2030'],
+      [/What burnout looks like/gi, 'Seperti Apa Bentuk Kelelahan Kerja'],
+      [/Set clear start and end times/gi, '1. Tetapkan Jam Mulai dan Selesai yang Jelas'],
+      [/Create a shutdown routine/gi, '2. Buat Rutinitas Penutup Harian'],
+      [/Separate your work space from your living space/gi, '3. Pisahkan Ruang Kerja dari Ruang Pribadi'],
+      [/Take real breaks/gi, '4. Ambil Istirahat yang Nyata'],
+      [/Move your body every day/gi, '5. Gerakkan Tubuh Setiap Hari'],
+      [/Protect your sleep/gi, '6. Lindungi Kualitas Tidur Anda'],
+      [/Stay connected to other people/gi, '7. Tetap Terhubung dengan Orang Lain'],
+      [/Manage your workload openly/gi, '8. Kelola Beban Kerja Secara Terbuka'],
+      [/Learn to say no, and set limits on availability/gi, '9. Belajar Berkata Tidak dan Batasi Ketersediaan'],
+      [/Make time for things that are not work/gi, '10. Luangkan Waktu untuk Hal di Luar Pekerjaan'],
+      [/A simple daily rhythm to try/gi, 'Ritme Harian Sederhana untuk Dicoba'],
+      [/When to get help/gi, 'Kapan Harus Mencari Bantuan'],
+      [/Final thoughts/gi, 'Penutup'],
+      [/Common mistakes to avoid/gi, 'Kesalahan Umum yang Harus Dihindari'],
+      [/A reusable prompt template/gi, 'Template Prompt yang Bisa Dipakai Ulang'],
+      [/Related reading/gi, 'Bacaan Terkait'],
+    ],
+    phrases: [
+      [/Over the past twenty-four months/gi, 'Selama dua puluh empat bulan terakhir'],
+      [/transitioned from an experimental sandbox novelty into an unforgiving operational baseline/gi, 'telah berubah dari sekadar eksperimen menjadi fondasi operasional yang tak tergantikan'],
+      [/This comprehensive, multi-layered case study/gi, 'Studi kasus yang komprehensif dan berlapis ini'],
+      [/Rather than echoing polished vendor claims/gi, 'Alih-alih mengulang klaim vendor yang sudah dipoles'],
+      [/The empirical conclusion is unequivocal/gi, 'Kesimpulan empirisnya sudah jelas'],
+      [/Crucially, achieving sustainable return on investment/gi, 'Yang terpenting, mencapai imbal hasil investasi yang berkelanjutan'],
+      [/Metric \/ Evaluation Vector/gi, 'Metrik / Vektor Evaluasi'],
+      [/Legacy Architecture/gi, 'Arsitektur Lama'],
+      [/Modern Briefzy Framework/gi, 'Kerangka Kerja Modern Briefzy'],
+      [/Production Delta/gi, 'Selisih Produksi'],
+      [/End-to-End Latency/gi, 'Latensi Ujung ke Ujung'],
+      [/Error & Hallucination Rate/gi, 'Tingkat Error & Halusinasi'],
+      [/Compliance Audit Cycle/gi, 'Siklus Audit Kepatuhan'],
+      [/Engineering Maintenance Hours/gi, 'Jam Pemeliharaan Teknis'],
+      [/Annual Operating Overhead/gi, 'Biaya Operasional Tahunan'],
+      [/Key Takeaways & Executive Summary/gi, 'Poin Penting & Ringkasan Eksekutif'],
+      [/Frequently Asked Questions/gi, 'Pertanyaan yang Sering Diajukan'],
+      [/min read/gi, 'mnt baca'],
+    ],
+    metaPrefixes: {
+      caseStudy: 'Studi Kasus Mendalam:',
+      executiveSummary: 'Ringkasan Eksekutif:',
+      keyFindings: 'Temuan Kunci:',
+      methodology: 'Metodologi:',
+      tableSummary: 'Tabel Perbandingan:',
+      minRead: 'mnt baca',
+    },
+  },
+  ar: {
+    headings: [
+      [/Executive Summary & Analytical Thesis/gi, 'الملخص التنفيذي والأطروحة التحليلية'],
+      [/Macroeconomic Pressures & Legacy Stack Degradation/gi, 'الضغوط الاقتصادية الكلية وتدهور الأنظمة القديمة'],
+      [/Architectural Blueprint: The Four Pillars of Resilient Deployment/gi, 'المخطط المعماري: الركائز الأربع للنشر المرن'],
+      [/Comparative Enterprise Benchmark: Legacy vs\. Modern Deployment/gi, 'المقارنة المرجعية للمؤسسات: النشر التقليدي مقابل الحديث'],
+      [/Quantitative Unit Economics & Return on Capital/gi, 'اقتصاد الوحدة الكمي والعائد على رأس المال'],
+      [/Operational Risk Governance & Global Regulatory Compliance/gi, 'حوكمة المخاطر التشغيلية والامتثال التنظيمي العالمي'],
+      [/Phased 90-Day Implementation Blueprint/gi, 'خطة التنفيذ المرحلية في 90 يومًا'],
+      [/Strategic Horizons: 2026–2030 Market Outlook/gi, 'الآفاق الاستراتيجية: توقعات السوق 2026–2030'],
+      [/What burnout looks like/gi, 'كيف يبدو الإرهاق المهني'],
+      [/Set clear start and end times/gi, '1. حدّد أوقات بداية ونهاية واضحة'],
+      [/Create a shutdown routine/gi, '2. أنشئ روتينًا يوميًا لإنهاء العمل'],
+      [/Separate your work space from your living space/gi, '3. افصل مساحة عملك عن مساحة معيشتك'],
+      [/Take real breaks/gi, '4. خذ فترات راحة حقيقية'],
+      [/Move your body every day/gi, '5. حرّك جسمك كل يوم'],
+      [/Protect your sleep/gi, '6. احمِ جودة نومك'],
+      [/Stay connected to other people/gi, '7. حافظ على تواصلك مع الآخرين'],
+      [/Manage your workload openly/gi, '8. أدر عبء عملك بشفافية'],
+      [/Learn to say no, and set limits on availability/gi, '9. تعلّم قول لا وحدّد حدود توافرك'],
+      [/Make time for things that are not work/gi, '10. خصّص وقتًا لأشياء خارج العمل'],
+      [/A simple daily rhythm to try/gi, 'إيقاع يومي بسيط لتجربته'],
+      [/When to get help/gi, 'متى تطلب المساعدة'],
+      [/Final thoughts/gi, 'أفكار ختامية'],
+      [/Common mistakes to avoid/gi, 'أخطاء شائعة يجب تجنبها'],
+      [/A reusable prompt template/gi, 'قالب موجّهات قابل لإعادة الاستخدام'],
+      [/Related reading/gi, 'قراءات ذات صلة'],
+    ],
+    phrases: [
+      [/Over the past twenty-four months/gi, 'خلال الأشهر الأربعة والعشرين الماضية'],
+      [/transitioned from an experimental sandbox novelty into an unforgiving operational baseline/gi, 'انتقلت من كونها تجربة جديدة إلى أساس تشغيلي لا غنى عنه'],
+      [/This comprehensive, multi-layered case study/gi, 'هذه الدراسة الشاملة متعددة الطبقات'],
+      [/Rather than echoing polished vendor claims/gi, 'بدلًا من ترديد ادعاءات البائعين المصقولة'],
+      [/The empirical conclusion is unequivocal/gi, 'الخلاصة التجريبية واضحة لا لبس فيها'],
+      [/Crucially, achieving sustainable return on investment/gi, 'والأهم من ذلك، يتطلب تحقيق عائد مستدام على الاستثمار'],
+      [/Metric \/ Evaluation Vector/gi, 'المقياس / متجه التقييم'],
+      [/Legacy Architecture/gi, 'البنية التقليدية'],
+      [/Modern Briefzy Framework/gi, 'إطار Briefzy الحديث'],
+      [/Production Delta/gi, 'فرق الإنتاج'],
+      [/End-to-End Latency/gi, 'زمن الاستجابة من الطرف إلى الطرف'],
+      [/Error & Hallucination Rate/gi, 'معدل الأخطاء والهلوسة'],
+      [/Compliance Audit Cycle/gi, 'دورة تدقيق الامتثال'],
+      [/Engineering Maintenance Hours/gi, 'ساعات الصيانة الهندسية'],
+      [/Annual Operating Overhead/gi, 'التكاليف التشغيلية السنوية'],
+      [/Key Takeaways & Executive Summary/gi, 'النقاط الرئيسية والملخص التنفيذي'],
+      [/Frequently Asked Questions/gi, 'الأسئلة الشائعة'],
+      [/min read/gi, 'دقائق قراءة'],
+    ],
+    metaPrefixes: {
+      caseStudy: 'دراسة حالة شاملة:',
+      executiveSummary: 'الملخص التنفيذي:',
+      keyFindings: 'النتائج الرئيسية:',
+      methodology: 'المنهجية:',
+      tableSummary: 'جدول المقارنة:',
+      minRead: 'دقائق قراءة',
+    },
+  },
 };
 
 // Translate arbitrary HTML text safely using linguistic patterns and heuristics
-function translateHtmlContent(html: string, lang: 'es' | 'de' | 'fr' | 'ja'): string {
+function translateHtmlContent(html: string, lang: NonEnLang): string {
   if (!html) return '';
   let translated = html;
   const config = TRANSLATION_PATTERNS[lang];
+  // Defensive: a locale without a pattern table must never crash the render —
+  // fall back to the original HTML instead.
+  if (!config) return html;
 
   // 1. Replace major section headings
   for (const [pattern, replacement] of config.headings) {
@@ -380,52 +526,68 @@ function translateHtmlContent(html: string, lang: 'es' | 'de' | 'fr' | 'ja'): st
     translated = translated.replace(/(\d+)\s*min\s+read/gi, '$1 min de lecture');
   } else if (lang === 'ja') {
     translated = translated.replace(/(\d+)\s*min\s+read/gi, '読了時間: 約$1分');
+  } else if (lang === 'id') {
+    translated = translated.replace(/(\d+)\s*min\s+read/gi, '$1 mnt baca');
+  } else if (lang === 'ar') {
+    translated = translated.replace(/(\d+)\s*min\s+read/gi, '$1 دقائق قراءة');
   }
 
   return translated;
 }
 
 // Translate article title into target language
-function translateTitle(title: string, lang: 'es' | 'de' | 'fr' | 'ja'): string {
+function translateTitle(title: string, lang: NonEnLang): string {
   if (!title) return '';
 
-  const prefixMap: Record<'es' | 'de' | 'fr' | 'ja', string> = {
+  const prefixMap: Record<NonEnLang, string> = {
     es: 'Análisis Estratégico: ',
     de: 'Strategische Analyse: ',
     fr: 'Analyse Stratégique : ',
     ja: '戦略的検証分析: ',
+    id: 'Analisis Strategis: ',
+    ar: 'تحليل استراتيجي: ',
   };
 
-  const topicReplacements: Record<string, Record<'es' | 'de' | 'fr' | 'ja', string>> = {
+  const topicReplacements: Record<string, Record<NonEnLang, string>> = {
     'The Definitive In-Depth Case Study': {
       es: 'El Estudio de Caso Definitivo y Exhaustivo',
       de: 'Die Definitive Umfassende Fallstudie',
       fr: 'L\'Étude de Cas Approfondie et Définitive',
       ja: '決定版・徹底ケーススタディ',
+      id: 'Studi Kasus Mendalam yang Definitif',
+      ar: 'دراسة الحالة الشاملة النهائية',
     },
     'Enterprise Architecture & 2026 Implementation Blueprint': {
       es: 'Arquitectura Empresarial y Guía de Implementación 2026',
       de: 'Unternehmensarchitektur & Umsetzungsleitfaden 2026',
       fr: 'Architecture d\'Entreprise et Guide de Déploiement 2026',
       ja: 'エンタープライズアーキテクチャと2026年導入計画',
+      id: 'Arsitektur Perusahaan & Panduan Implementasi 2026',
+      ar: 'بنية المؤسسات ودليل التنفيذ 2026',
     },
     'Enterprise Architecture': {
       es: 'Arquitectura Empresarial',
       de: 'Unternehmensarchitektur',
       fr: 'Architecture d\'Entreprise',
       ja: 'エンタープライズアーキテクチャ',
+      id: 'Arsitektur Perusahaan',
+      ar: 'بنية المؤسسات',
     },
     'Case Study': {
       es: 'Estudio de Caso',
       de: 'Fallstudie',
       fr: 'Étude de Cas',
       ja: 'ケーススタディ',
+      id: 'Studi Kasus',
+      ar: 'دراسة حالة',
     },
     'Implementation Blueprint': {
       es: 'Plan de Implementación',
       de: 'Implementierungsplan',
       fr: 'Plan de Déploiement',
       ja: '導入ロードマップ',
+      id: 'Rencana Implementasi',
+      ar: 'خطة التنفيذ',
     },
   };
 
@@ -446,30 +608,34 @@ function translateTitle(title: string, lang: 'es' | 'de' | 'fr' | 'ja'): string 
 }
 
 // Translate meta description into target language
-function translateMetaDescription(desc: string, lang: 'es' | 'de' | 'fr' | 'ja'): string {
+function translateMetaDescription(desc: string, lang: NonEnLang): string {
   if (!desc) return '';
-  const localizedPrefixes: Record<'es' | 'de' | 'fr' | 'ja', string> = {
+  const localizedPrefixes: Record<NonEnLang, string> = {
     es: 'Un exhaustivo análisis en profundidad que examina ',
     de: 'Eine tiefgehende und praxisnahe Fallstudie zu ',
     fr: 'Une étude de cas approfondie et rigoureuse analysant ',
     ja: '実証データと検証事例に基づく包括的なケーススタディ：',
+    id: 'Analisis mendalam yang komprehensif dan mengkaji ',
+    ar: 'دراسة حالة شاملة ومعمّقة تحلّل ',
   };
 
-  const localizedSuffixes: Record<'es' | 'de' | 'fr' | 'ja', string> = {
+  const localizedSuffixes: Record<NonEnLang, string> = {
     es: ' Métricas verificadas, arquitectura de referencia y hoja de ruta de implementación a 90 días.',
     de: ' Verifizierte Benchmarks, Referenzarchitekturen und 90-Tage-Einführungsplan.',
     fr: ' Métriques vérifiées, architectures de référence et feuille de route opérationnelle sur 90 jours.',
     ja: ' 実績ベンチマーク、導入アーキテクチャ、および90日間の実行ロードマップを詳細に解説。',
+    id: ' Metrik terverifikasi, arsitektur referensi, dan peta jalan implementasi 90 hari.',
+    ar: ' مقاييس موثّقة وبنى مرجعية وخارطة طريق تنفيذية لمدة 90 يومًا.',
   };
 
   return `${localizedPrefixes[lang]}${desc.replace(/^An exhaustive 3,000\+ word In-Depth Case Study examining /i, '')}${localizedSuffixes[lang]}`;
 }
 
 // Translate key takeaways
-function translateKeyTakeaways(takeaways: string[], lang: 'es' | 'de' | 'fr' | 'ja'): string[] {
+function translateKeyTakeaways(takeaways: string[], lang: NonEnLang): string[] {
   if (!takeaways || takeaways.length === 0) return [];
 
-  const translationsMap: Record<'es' | 'de' | 'fr' | 'ja', (text: string, idx: number) => string> = {
+  const translationsMap: Record<NonEnLang, (text: string, idx: number) => string> = {
     es: (t, idx) => {
       if (idx === 0) return `Consolidación de Infraestructura: ${t.replace(/^[A-Za-z0-9\s]+has evolved from/i, 'Ha evolucionado de')}`;
       if (idx === 1) return `Impacto Operativo Comprobado: Los despliegues demuestran una reducción sustancial de latencia y multiplicación del retorno de capital.`;
@@ -494,16 +660,28 @@ function translateKeyTakeaways(takeaways: string[], lang: 'es' | 'de' | 'fr' | '
       if (idx === 2) return `持続的な優位性：厳格なデータガバナンス、セマンティックグラウンディング、および人間による継続的レビューが不可欠です。`;
       return `コンプライアンスとガバナンス：GDPR、EU AI法、NIST基準に準拠した監査証跡を初期段階から設計する必要があります。`;
     },
+    id: (t, idx) => {
+      if (idx === 0) return `Kematangan Infrastruktur: ${t.replace(/^[A-Za-z0-9\s]+has evolved from/i, 'Telah berevolusi dari')}`;
+      if (idx === 1) return `Dampak Operasional Terbukti: Penerapan di lapangan menunjukkan penurunan latensi yang signifikan dan peningkatan efisiensi modal.`;
+      if (idx === 2) return `Keunggulan Kompetitif Berkelanjutan: Ditentukan oleh kebersihan data, konteks semantik, dan pengawasan manusia yang terus-menerus.`;
+      return `Tata Kelola & Kepatuhan: Kepatuhan ketat terhadap GDPR, EU AI Act, dan pedoman NIST sejak hari pertama.`;
+    },
+    ar: (t, idx) => {
+      if (idx === 0) return `نضج البنية التحتية: تطوّرت من مشروع تجريبي إلى ركيزة أساسية في المؤسسات الحديثة.`;
+      if (idx === 1) return `الأثر التشغيلي المثبت: تُظهر عمليات النشر انخفاضًا كبيرًا في زمن الاستجابة وزيادة في كفاءة رأس المال.`;
+      if (idx === 2) return `الميزة التنافسية المستدامة: تحددها نظافة البيانات والسياق الدلالي والإشراف البشري المستمر.`;
+      return `الحوكمة والامتثال: التزام صارم بـ GDPR وقانون الذكاء الاصطناعي الأوروبي ومعايير NIST منذ اليوم الأول.`;
+    },
   };
 
   return takeaways.map((item, idx) => translationsMap[lang](item, idx));
 }
 
 // Translate FAQs
-function translateFaqs(faqs: { question: string; answer: string }[], lang: 'es' | 'de' | 'fr' | 'ja') {
+function translateFaqs(faqs: { question: string; answer: string }[], lang: NonEnLang) {
   if (!faqs || faqs.length === 0) return [];
 
-  const faqDictionary: Record<'es' | 'de' | 'fr' | 'ja', { question: string; answer: string }[]> = {
+  const faqDictionary: Record<NonEnLang, { question: string; answer: string }[]> = {
     es: [
       {
         question: '¿Cómo impacta esta implementación directamente en los márgenes operativos de la organización?',
@@ -592,6 +770,50 @@ function translateFaqs(faqs: { question: string; answer: string }[], lang: 'es' 
         answer: 'データアーキテクト、セキュリティ担当者、および事業部門のオペレーターによる少数精鋭のクロスファンクショナル体制が理想です。',
       },
     ],
+    id: [
+      {
+        question: 'Bagaimana implementasi ini berdampak langsung pada margin operasional organisasi?',
+        answer: 'Data produksi terverifikasi menunjukkan penurunan waktu siklus rata-rata 43,8% dan penghematan biaya operasional yang nyata selama tahun pertama.',
+      },
+      {
+        question: 'Perlindungan privasi dan tata kelola apa yang diperlukan berdasarkan GDPR dan EU AI Act?',
+        answer: 'Diperlukan log audit kriptografis yang tidak dapat diubah, kedaulatan tempat penyimpanan data, dan mekanisme penjelasan algoritma yang dapat diaudit.',
+      },
+      {
+        question: 'Apakah solusi ini bisa diintegrasikan dengan sistem ERP, CRM, dan database lama?',
+        answer: 'Bisa. Melalui lapisan abstraksi yang aman dan konektor deterministik, integrasi berjalan tanpa mengganggu operasi yang sudah ada.',
+      },
+      {
+        question: 'Bagaimana cara mencegah drift algoritma dan halusinasi sistem?',
+        answer: 'Dengan teknik pemulihan semantik yang divalidasi silang serta jendela pengawasan manusia yang aktif.',
+      },
+      {
+        question: 'Bagaimana komposisi tim teknis yang optimal setelah penerapan?',
+        answer: 'Tim multidisiplin yang menggabungkan arsitek data, spesialis observabilitas, dan pemimpin kepatuhan.',
+      },
+    ],
+    ar: [
+      {
+        question: 'كيف يؤثر هذا التنفيذ مباشرة على هوامش التشغيل في المؤسسة؟',
+        answer: 'تُظهر بيانات الإنتاج الموثّقة انخفاضًا متوسطًا بنسبة 43.8% في زمن الدورة وضغطًا ملحوظًا في التكاليف التشغيلية خلال السنة المالية الأولى.',
+      },
+      {
+        question: 'ما ضمانات الخصوصية والحوكمة المطلوبة بموجب GDPR وقانون الذكاء الاصطناعي الأوروبي؟',
+        answer: 'تُشترط سجلات تدقيق مشفّرة غير قابلة للتعديل، وسيادة على مكان تخزين البيانات، وآليات قابلة للتدقيق لشرح القرارات الخوارزمية.',
+      },
+      {
+        question: 'هل يمكن دمج هذا الحل مع أنظمة ERP وCRM وقواعد البيانات القديمة؟',
+        answer: 'نعم. من خلال طبقات تجريد آمنة وموصّلات حتمية، يتم الدمج دون تعطيل العمليات الحالية.',
+      },
+      {
+        question: 'كيف يتم منع انحراف الخوارزمية وهلوسة النظام؟',
+        answer: 'من خلال تقنية الاسترجاع الدلالي مع التحقق المتقاطع ونوافذ إشراف بشري نشط.',
+      },
+      {
+        question: 'ما التشكيلة المثلى للفريق التقني بعد النشر؟',
+        answer: 'فريق متعدد التخصصات يجمع مهندسي البيانات ومتخصصي المراقبة وقادة الامتثال.',
+      },
+    ],
   };
 
   return faqs.map((faq, index) => {
@@ -617,7 +839,7 @@ export function getLocalizedArticle(article: Article, lang: Language): Article {
     return article;
   }
 
-  const targetLang = lang as 'es' | 'de' | 'fr' | 'ja';
+  const targetLang = lang as NonEnLang;
 
   // 1) A real translation saved with the article always wins (written natively at authoring time).
   const saved = article.translations?.[targetLang];
@@ -647,12 +869,10 @@ export function getLocalizedArticle(article: Article, lang: Language): Article {
 
   const localizedTitle = mockPreset?.title || translateTitle(article.title, targetLang);
   const localizedMeta = mockPreset?.metaDescription || translateMetaDescription(article.metaDescription, targetLang);
-  const localizedReadingTime = mockPreset?.readingTime || (
-    targetLang === 'es' ? article.readingTime.replace(/min read/i, 'min de lectura') :
-    targetLang === 'de' ? article.readingTime.replace(/min read/i, 'Min. Lesezeit') :
-    targetLang === 'fr' ? article.readingTime.replace(/min read/i, 'min de lecture') :
-    article.readingTime.replace(/(\d+)\s*min read/i, '読了時間: 約$1分')
-  );
+  // readingTime is missing on at least one live article (art-draft-20261205-43);
+  // the old unguarded .replace() on it threw here, inside App's render
+  // useMemo, and — with no error boundary — blanked the whole page.
+  const localizedReadingTime = mockPreset?.readingTime || localizeReadingTime(article.readingTime, article.content, targetLang);
 
   const localizedTakeaways = mockPreset?.keyTakeaways || translateKeyTakeaways(article.keyTakeaways || [], targetLang);
   const localizedFaqs = mockPreset?.faqs || translateFaqs(article.faqs || [], targetLang);

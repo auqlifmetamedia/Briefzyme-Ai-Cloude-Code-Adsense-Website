@@ -113,7 +113,7 @@ ${teamCards(team)}
 <h2>Corrections</h2>
 <p>Found a mistake or an outdated step? Tell us and we will review it and update the article.</p>
 <h2>Contact</h2>
-<p>Editorial and corrections: ${link('mailto:editorial@briefzy.me', 'editorial@briefzy.me')}<br>Privacy questions: ${link('mailto:privacy@briefzy.me', 'privacy@briefzy.me')}</p>
+<p>Editorial and corrections: ${link('mailto:editorial@briefzy.web.id', 'editorial@briefzy.web.id')}<br>Privacy questions: ${link('mailto:privacy@briefzy.web.id', 'privacy@briefzy.web.id')}</p>
 ${footerNav(cats)}
 </main>`;
 
@@ -123,10 +123,10 @@ ${footerNav(cats)}
 <p>Reach our editorial desk, advertising/partnerships contact, or copyright (DMCA) contact by email below.</p>
 <h2>Official channels</h2>
 <ul>
-<li><strong>Editorial Board:</strong> ${link('mailto:editorial@briefzy.me', 'editorial@briefzy.me')} — story pitches, corrections, general editorial inquiries.</li>
-<li><strong>AdSense &amp; Partnerships:</strong> ${link('mailto:partners@briefzy.me', 'partners@briefzy.me')} — advertising and brand partnership inquiries.</li>
-<li><strong>Copyright (DMCA):</strong> ${link('mailto:dmca@briefzy.me', 'dmca@briefzy.me')} — see our <a href="/dmca">DMCA policy</a> for what to include.</li>
-<li><strong>Privacy questions:</strong> ${link('mailto:privacy@briefzy.me', 'privacy@briefzy.me')}</li>
+<li><strong>Editorial Board:</strong> ${link('mailto:editorial@briefzy.web.id', 'editorial@briefzy.web.id')} — story pitches, corrections, general editorial inquiries.</li>
+<li><strong>AdSense &amp; Partnerships:</strong> ${link('mailto:partners@briefzy.web.id', 'partners@briefzy.web.id')} — advertising and brand partnership inquiries.</li>
+<li><strong>Copyright (DMCA):</strong> ${link('mailto:dmca@briefzy.web.id', 'dmca@briefzy.web.id')} — see our <a href="/dmca">DMCA policy</a> for what to include.</li>
+<li><strong>Privacy questions:</strong> ${link('mailto:privacy@briefzy.web.id', 'privacy@briefzy.web.id')}</li>
 </ul>
 <p>We aim to reply to verified inquiries within a few business days. Briefzy is published online; please reach us by email rather than postal mail.</p>
 <p>Sending a message opens your own email app addressed to the right inbox above — the message travels over the same HTTPS/TLS connection as the rest of this site, like any normal email.</p>
@@ -159,13 +159,13 @@ ${footerNav(cats)}
 <li>Restrict or object to automated processing.</li>
 <li>Data portability in a machine-readable format.</li>
 </ul>
-<p>To exercise these rights, email <a href="mailto:dpo@briefzy.me">dpo@briefzy.me</a>.</p>
+<p>To exercise these rights, email <a href="mailto:dpo@briefzy.web.id">dpo@briefzy.web.id</a>.</p>
 <h2>5. CCPA notice (California residents)</h2>
 <p>You may request disclosure of the categories of personal information we hold and request deletion. Briefzy does not sell your personal data to third-party data brokers.</p>
 <h2>6. Children's privacy (COPPA)</h2>
 <p>Briefzy does not knowingly collect personal information from children under 13. If you believe a child provided such information, contact us immediately.</p>
 <h2>Data controller</h2>
-<p>Briefzy (briefzy.web.id) — Attn: Privacy — <a href="mailto:privacy@briefzy.me">privacy@briefzy.me</a></p>
+<p>Briefzy (briefzy.web.id) — Attn: Privacy — <a href="mailto:privacy@briefzy.web.id">privacy@briefzy.web.id</a></p>
 ${footerNav(cats)}
 </main>`;
 
@@ -206,7 +206,7 @@ ${footerNav(cats)}
 <li>A statement, made under penalty of perjury, that the information in the notice is accurate.</li>
 </ol>
 <h2>Designated DMCA agent</h2>
-<p>Attn: Copyright — Briefzy (briefzy.web.id)<br>Email: <a href="mailto:dmca@briefzy.me">dmca@briefzy.me</a></p>
+<p>Attn: Copyright — Briefzy (briefzy.web.id)<br>Email: <a href="mailto:dmca@briefzy.web.id">dmca@briefzy.web.id</a></p>
 <p>We review valid takedown notices and act on them as soon as we reasonably can.</p>
 ${footerNav(cats)}
 </main>`;

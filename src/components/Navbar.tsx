@@ -59,6 +59,8 @@ export const Navbar: React.FC<NavbarProps> = ({
     { code: 'de', label: 'Deutsch', flag: '🇩🇪' },
     { code: 'fr', label: 'Français', flag: '🇫🇷' },
     { code: 'ja', label: '日本語', flag: '🇯🇵' },
+    { code: 'id', label: 'Bahasa Indonesia', flag: '🇮🇩' },
+    { code: 'ar', label: 'العربية', flag: '🇸🇦' },
   ];
 
   return (

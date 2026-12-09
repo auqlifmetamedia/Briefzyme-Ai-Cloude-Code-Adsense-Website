@@ -79,7 +79,7 @@ export const PrivacyPolicyPage: React.FC = () => {
             <li>The right to data portability in a machine-readable JSON format.</li>
           </ul>
           <p className="text-xs text-slate-500">
-            To exercise these rights, email our Data Protection Officer at <code className="text-amber-500">dpo@briefzy.me</code>.
+            To exercise these rights, email our Data Protection Officer at <code className="text-amber-500">dpo@briefzy.web.id</code>.
           </p>
         </section>
 
@@ -104,7 +104,7 @@ export const PrivacyPolicyPage: React.FC = () => {
         <div className="p-6 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs">
           <p className="font-semibold text-slate-900 dark:text-white mb-1">Data Controller Information:</p>
           <p>Briefzy (briefzy.web.id) • Attn: Privacy</p>
-          <p>Email: privacy@briefzy.me</p>
+          <p>Email: privacy@briefzy.web.id</p>
         </div>
       </div>
     </div>

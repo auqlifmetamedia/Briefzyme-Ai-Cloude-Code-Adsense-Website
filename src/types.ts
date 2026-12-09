@@ -122,11 +122,11 @@ export interface Article {
   estimatedCpc: string;
   comments: CommentItem[];
   featured?: boolean;
-  /** Full native translations produced by the admin editor (es/de/fr/ja). English is the master. */
-  translations?: Partial<Record<'es' | 'de' | 'fr' | 'ja', LocalizedArticleFields>>;
+  /** Full native translations produced by the admin editor (es/de/fr/ja/id/ar). English is the master. */
+  translations?: Partial<Record<'es' | 'de' | 'fr' | 'ja' | 'id' | 'ar', LocalizedArticleFields>>;
 }
 
-export type Language = 'en' | 'es' | 'de' | 'fr' | 'ja';
+export type Language = 'en' | 'es' | 'de' | 'fr' | 'ja' | 'id' | 'ar';
 
 export type AdSlotType = 
   | 'header_leaderboard'

@@ -38,9 +38,9 @@ import type { ArticleVisualizationData, YouTubeVideoItem } from '../types.ts';
 export const MIN_WORDS = 1200;
 export const TARGET_WORDS = 2600;
 
-export type TargetLang = 'es' | 'de' | 'fr' | 'ja';
+export type TargetLang = 'es' | 'de' | 'fr' | 'ja' | 'id' | 'ar';
 export type AnyLang = 'en' | TargetLang;
-export const TARGET_LANGS: TargetLang[] = ['es', 'de', 'fr', 'ja'];
+export const TARGET_LANGS: TargetLang[] = ['es', 'de', 'fr', 'ja', 'id', 'ar'];
 
 export interface OutlineSection {
   heading: string;
@@ -133,6 +133,8 @@ const readingTimeLabel: Record<AnyLang, (n: number) => string> = {
   de: (n) => `${n} Min. Lesezeit`,
   fr: (n) => `${n} min de lecture`,
   ja: (n) => `読了時間: 約${n}分`,
+  id: (n) => `${n} mnt baca`,
+  ar: (n) => `${n} دقائق قراءة`,
 };
 
 export function readingTimeFor(words: number, lang: AnyLang = 'en'): string {
@@ -1345,6 +1347,84 @@ const BANKS: Record<AnyLang, Bank> = {
     quote: '「測定と検証を重ねる小さな一歩は、見直されない大きな計画を常に上回ります。」',
     titleSuffix: '実践ガイド・検証ステップ',
   },
+  id: {
+    intro: [
+      'Sedikit topik yang begitu menghargai pelaksanaan yang cermat seperti {T}. Panduan ini mengikuti jalur praktis dari penyiapan awal hingga verifikasi jangka panjang, dengan langkah-langkah yang bisa diuji dalam skala kecil.',
+      'Anda akan menemukan definisi yang jelas, trade-off yang jujur, tolok ukur publik terverifikasi, dan langkah konkret yang bisa langsung dicoba sebelum diterapkan secara luas.',
+    ],
+    sec: [
+      'Dalam praktik sehari-hari, menerapkan {T} mengubah cara mengukur error, waktu respons, dan batas keamanan sejak hari pertama.',
+      'Agar tetap membumi, setiap keputusan operasional seputar {K} harus dipisahkan dari janji komersial yang tak berdasar.',
+      'Ada baiknya setiap penyesuaian ditinjau dengan garis dasar sebelumnya: amati, ubah satu variabel, dan periksa hasilnya sebelum memperluas jangkauan.',
+    ],
+    sub: [
+      'Di sinilah teori berubah menjadi konfigurasi nyata, izin yang dibatasi, dan pengujian yang bisa diulang sebelum peluncuran.',
+      'Mendokumentasikan kondisi awal dan memvalidasi satu perubahan setiap kali mencegah kegagalan diam-diam saat bekerja dengan {T}.',
+      'Tentukan sejak awal metrik atau peringatan apa yang menandakan kemunduran dini agar bisa diperbaiki dalam hitungan menit.',
+    ],
+    concl: [
+      'Prinsip utamanya sederhana: mulai dari yang kecil, ukur dengan jujur, dan kembangkan hanya saat data nyata mendukungnya.',
+      'Gunakan setiap bab sebagai daftar periksa hidup untuk mengambil keputusan yang lebih baik dengan {T}.',
+    ],
+    conclHeading: 'Rekomendasi Akhir & Langkah Berikutnya',
+    checklistHeading: 'Daftar periksa verifikasi',
+    checklistLine: 'periksa poin ini di lingkungan Anda sendiri dan catat satu hasil yang terukur.',
+    tableHead: ['Aspek', 'Titik Awal', 'Praktik yang Solid', 'Yang Perlu Diawasi'],
+    tableRows: [
+      ['Cakupan', 'Satu kasus kecil yang jelas', 'Beberapa penggunaan terintegrasi', 'Perluasan tanpa kendali'],
+      ['Pengukuran', 'Garis dasar sebelum/sesudah', 'Indikator yang ditinjau', 'Metrik tanpa tindakan'],
+      ['Keamanan', 'Kontrol dasar tertulis', 'Pengujian berkala', 'Asumsi yang kedaluwarsa'],
+      ['Penanggung Jawab', 'Satu orang yang ditugaskan', 'Tanggung jawab terdokumentasi', 'Serah terima yang tidak jelas'],
+    ],
+    source: 'Referensi bab',
+    takeaway: '{H}: mulai dari {S}, catat garis dasar, dan verifikasi hasil sebelum memperluas.',
+    faq: [
+      'Mulai dari satu langkah kecil yang terukur, catat titik awal, dan evaluasi hasilnya sebelum memperluas.',
+      'Perkirakan dulu biaya langsung dan waktu pemeliharaan sebelum berlangganan alat berbayar.',
+      'Kesalahan paling umum adalah melewatkan pemeriksaan dasar atau mengubah terlalu banyak hal sekaligus.',
+    ],
+    quote: '“Langkah kecil yang terukur dan diulang mengalahkan rencana besar yang tak pernah ditinjau.”',
+    titleSuffix: 'Panduan Praktis & Peta Jalan',
+  },
+  ar: {
+    intro: [
+      'قليلة هي المواضيع التي تكافئ التنفيذ الدقيق مثل {T}. يتّبع هذا الدليل مسارًا عمليًا من الإعداد الأولي إلى التحقق طويل المدى، بخطوات يمكن اختبارها على نطاق صغير.',
+      'ستجد تعريفات واضحة ومقايضات صادقة ومعايير عامة موثّقة وخطوات ملموسة يمكنك تجربتها مباشرة قبل التطبيق الواسع.',
+    ],
+    sec: [
+      'في الممارسة اليومية، يغيّر تطبيق {T} طريقة قياس الأخطاء وأوقات الاستجابة وحدود الأمان منذ اليوم الأول.',
+      'للبقاء واقعيًا، يجب فصل كل قرار تشغيلي حول {K} عن الوعود التجارية غير المدعومة.',
+      'من المفيد مراجعة كل تعديل وفق خط أساس سابق: راقب، وغيّر متغيرًا واحدًا، وتحقّق من النتيجة قبل توسيع النطاق.',
+    ],
+    sub: [
+      'هنا تتحول النظرية إلى إعداد حقيقي وأذونات محدودة واختبارات قابلة للتكرار قبل الإطلاق.',
+      'توثيق الحالة الأولية والتحقق من تغيير واحد في كل مرة يمنع الأعطال الصامتة عند العمل مع {T}.',
+      'حدّد مسبقًا المقياس أو التنبيه الذي يشير إلى تراجع مبكر حتى تتمكن من تصحيحه في دقائق.',
+    ],
+    concl: [
+      'المبدأ الأساسي بسيط: ابدأ صغيرًا، وقِس بصدق، وتوسّع فقط عندما تدعم البيانات الحقيقية ذلك.',
+      'استخدم كل فصل كقائمة تحقق حيّة لاتخاذ قرارات أفضل مع {T}.',
+    ],
+    conclHeading: 'التوصيات النهائية والخطوات التالية',
+    checklistHeading: 'قائمة تحقق سريعة',
+    checklistLine: 'راجع هذه النقطة في بيئتك الخاصة وسجّل نتيجة قابلة للقياس.',
+    tableHead: ['الجانب', 'نقطة البداية', 'الممارسة الجيدة', 'ما يجب مراقبته'],
+    tableRows: [
+      ['النطاق', 'حالة واحدة صغيرة وواضحة', 'استخدامات متعددة متكاملة', 'توسّع بلا ضوابط'],
+      ['القياس', 'خط أساس قبل/بعد', 'مؤشرات تُراجَع دوريًا', 'مقاييس بلا إجراء'],
+      ['الأمان', 'ضوابط أساسية موثّقة', 'اختبارات دورية', 'افتراضات منتهية الصلاحية'],
+      ['المسؤول', 'شخص واحد مكلّف', 'مسؤولية موثّقة', 'تسليم غير واضح'],
+    ],
+    source: 'مرجع الفصل',
+    takeaway: '{H}: ابدأ بـ {S}، وسجّل خط الأساس، وتحقّق من النتائج قبل التوسع.',
+    faq: [
+      'ابدأ بخطوة صغيرة قابلة للقياس، وسجّل نقطة البداية، وقيّم النتائج قبل التوسع.',
+      'قدّر أولًا التكاليف المباشرة ووقت الصيانة قبل الاشتراك في أدوات مدفوعة.',
+      'الخطأ الأكثر شيوعًا هو تخطّي الفحوصات الأساسية أو تغيير أشياء كثيرة دفعة واحدة.',
+    ],
+    quote: '“الخطوات الصغيرة المقيسة والمتكررة تتفوق على الخطط الكبيرة التي لا يراجعها أحد.”',
+    titleSuffix: 'دليل عملي وخارطة طريق',
+  },
 };
 
 const DEFAULT_OUTLINE_I18N: Record<TargetLang, Record<string, string>> = {
@@ -1368,11 +1448,22 @@ const DEFAULT_OUTLINE_I18N: Record<TargetLang, Record<string, string>> = {
     Now: 'が重要なのか',
     'Final Recommendations and Next Steps': '最終提言と次のステップ',
   },
+  id: {
+    'Executive Summary: Why': 'Ringkasan eksekutif: mengapa',
+    Now: 'penting sekarang',
+    'Final Recommendations and Next Steps': 'Rekomendasi akhir dan langkah berikutnya',
+  },
+  ar: {
+    'Executive Summary: Why': 'الملخص التنفيذي: لماذا',
+    Now: 'مهم الآن',
+    'Final Recommendations and Next Steps': 'التوصيات النهائية والخطوات التالية',
+  },
 };
 
 function tr(lang: AnyLang, text: string): string {
   if (lang === 'en') return text;
   const dict = DEFAULT_OUTLINE_I18N[lang];
+  if (!dict) return text;
   const num = text.match(/^(\s*\d+[.)]\s*)/);
   const prefix = num ? num[1] : '';
   const bare = text.slice(prefix.length);
@@ -1701,6 +1792,20 @@ const FAQ_Q_I18N: Record<TargetLang, [RegExp, (t: string) => string][]> = {
     [/^What is the single biggest.+with (.+)\?$/i, (t) => `${t}で最も多い失敗は何ですか？`],
     [/^How long does it take.+from (.+)\?$/i, (t) => `${t}の効果が出るまでどのくらいかかりますか？`],
     [/^What is the safest.+(.+)\?$/i, (t) => `今日から安全に${t}を試す最良の第一歩は何ですか？`],
+  ],
+  id: [
+    [/^What is (.+) and who.+$/i, (t) => `Apa itu ${t} dan siapa yang paling diuntungkan?`],
+    [/^How much does (.+) .+$/i, (t) => `Berapa biaya ${t} dalam uang dan waktu?`],
+    [/^What is the single biggest.+with (.+)\?$/i, (t) => `Apa kesalahan terbesar yang biasa terjadi dengan ${t}?`],
+    [/^How long does it take.+from (.+)\?$/i, (t) => `Berapa lama sampai hasilnya terlihat dengan ${t}?`],
+    [/^What is the safest.+(.+)\?$/i, (t) => `Apa cara paling aman untuk mencoba ${t} hari ini?`],
+  ],
+  ar: [
+    [/^What is (.+) and who.+$/i, (t) => `ما هو ${t} ومن المستفيد الأكبر منه؟`],
+    [/^How much does (.+) .+$/i, (t) => `كم تبلغ تكلفة ${t} عادة من المال والوقت؟`],
+    [/^What is the single biggest.+with (.+)\?$/i, (t) => `ما أكبر خطأ شائع مع ${t}؟`],
+    [/^How long does it take.+from (.+)\?$/i, (t) => `كم من الوقت يستغرق ظهور النتائج مع ${t}؟`],
+    [/^What is the safest.+(.+)\?$/i, (t) => `ما أسلم طريقة لتجربة ${t} اليوم؟`],
   ],
 };
 
@@ -2377,6 +2482,8 @@ const LANG_NAME: Record<TargetLang, string> = {
   de: 'German',
   fr: 'French',
   ja: 'Japanese',
+  id: 'Indonesian (Bahasa Indonesia)',
+  ar: 'Arabic (Modern Standard Arabic)',
 };
 
 export function splitHtmlIntoChunks(html: string, maxChars = 7000): string[] {
