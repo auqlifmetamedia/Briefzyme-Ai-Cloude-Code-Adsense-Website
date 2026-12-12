@@ -546,12 +546,12 @@ export const TeamManagementTab: React.FC<TeamManagementTabProps> = ({
 
               <div>
                 <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
-                  Corporate Email (@briefzy.me)
+                  Corporate Email (@briefzy.web.id)
                 </label>
                 <input
                   type="email"
                   required
-                  placeholder="name@briefzy.me"
+                  placeholder="name@briefzy.web.id"
                   value={formEmail}
                   onChange={(e) => setFormEmail(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-medium focus:ring-2 focus:ring-amber-500"

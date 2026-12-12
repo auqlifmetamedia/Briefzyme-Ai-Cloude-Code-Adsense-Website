@@ -1038,7 +1038,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     setBackupStatus('backing-up');
     setTimeout(() => {
       const backupData = {
-        app: 'Briefzy Media (briefzy.me)',
+        app: 'Briefzy Media (briefzy.web.id)',
         timestamp: new Date().toISOString(),
         encryption: 'AES-256-GCM',
         articlesCount: articles.length,
@@ -1796,7 +1796,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         URL Permalink Slug
                       </label>
                       <div className="flex items-center gap-1 text-xs">
-                        <span className="text-slate-400 font-mono">https://briefzy.me/{slugify(category)}/</span>
+                        <span className="text-slate-400 font-mono">https://briefzy.web.id/{slugify(category)}/</span>
                         <input
                           type="text"
                           placeholder="autonomous-ai-agents-2026"
@@ -2319,7 +2319,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     Live Audience Trends & AdSense Monetization
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Real-time traffic metrics across Tier-1 territories for briefzy.me
+                    Real-time traffic metrics across Tier-1 territories for briefzy.web.id
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
