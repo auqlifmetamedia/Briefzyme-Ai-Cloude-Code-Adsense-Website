@@ -101,7 +101,7 @@ Kategori: Productivity & AI Tools, Online Security, Tech How-To, Remote Work.
 Dua puluh tiga artikel awal sudah ada (rata-rata sekitar 1.000 kata). Target sebelum mendaftar AdSense: **25-30 artikel orisinal**, idealnya 1.200+ kata, ditambah pengalaman, tangkapan layar, dan temuan Anda sendiri.
 Data palsu (iklan tiruan, penulis berpendidikan fiktif, alamat dan badan hukum karangan, jumlah pembaca, newsletter palsu) sudah dihapus. Ganti "Briefzy Editorial Team" dengan nama penulis asli bila ingin, tanpa gelar yang tidak benar.
 Sebelum login admin pertama, hapus data situs lama di browser (localStorage) agar artikel demo lama tidak ikut tersalin ke server.
-Pastikan email `editorial@briefzy.me`, `privacy@briefzy.me`, dan `dmca@briefzy.me` benar-benar aktif (Cloudflare Email Routing gratis).
+Pastikan email `editorial@briefzy.web.id`, `privacy@briefzy.web.id`, dan `dmca@briefzy.web.id` benar-benar aktif (Cloudflare Email Routing gratis).
 
 ## Jika build atau deploy gagal di Cloudflare
 - Tidak bisa login admin: buka `/api/health`. Jika `adminConfigured` bernilai `false`, secret `ADMIN_TOKEN` belum terbaca oleh Worker (cek nama, jenis Secret, dan Worker yang benar). Jika `storageReady` bernilai `false`, KV belum terpasang.

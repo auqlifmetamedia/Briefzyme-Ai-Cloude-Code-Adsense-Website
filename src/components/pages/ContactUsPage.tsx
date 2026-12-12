@@ -15,7 +15,7 @@ export const ContactUsPage: React.FC = () => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
     const body = `${formData.message}\n\n— ${formData.name} (${formData.email})`;
-    window.location.href = `mailto:editorial@briefzy.me?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:editorial@briefzy.web.id?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(body)}`;
     setSubmitted(true);
   };
 
@@ -47,8 +47,8 @@ export const ContactUsPage: React.FC = () => {
                 </div>
                 <div>
                   <div className="font-semibold text-slate-900 dark:text-white">Editorial Board</div>
-                  <a href="mailto:editorial@briefzy.me" className="text-amber-500 hover:underline">
-                    editorial@briefzy.me
+                  <a href="mailto:editorial@briefzy.web.id" className="text-amber-500 hover:underline">
+                    editorial@briefzy.web.id
                   </a>
                 </div>
               </div>
@@ -59,8 +59,8 @@ export const ContactUsPage: React.FC = () => {
                 </div>
                 <div>
                   <div className="font-semibold text-slate-900 dark:text-white">AdSense & Partnerships</div>
-                  <a href="mailto:partners@briefzy.me" className="text-indigo-500 hover:underline">
-                    partners@briefzy.me
+                  <a href="mailto:partners@briefzy.web.id" className="text-indigo-500 hover:underline">
+                    partners@briefzy.web.id
                   </a>
                 </div>
               </div>
@@ -115,7 +115,7 @@ export const ContactUsPage: React.FC = () => {
                   Almost done: send the email
                 </h3>
                 <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto mb-6">
-                  Thank you, <strong>{formData.name}</strong>. Your email app should have opened with your message ready to send to editorial@briefzy.me. If it did not, please email us directly at that address. We aim to reply within a few business days.
+                  Thank you, <strong>{formData.name}</strong>. Your email app should have opened with your message ready to send to editorial@briefzy.web.id. If it did not, please email us directly at that address. We aim to reply within a few business days.
                 </p>
                 <button
                   onClick={() => {

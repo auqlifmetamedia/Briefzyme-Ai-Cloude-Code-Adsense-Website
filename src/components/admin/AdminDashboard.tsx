@@ -110,7 +110,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   // ---------------------------------------------------------
   const [isAuthenticated, setIsAuthenticated] = useState(true);
   const [loginStep, setLoginStep] = useState<'credentials' | '2fa'>('credentials');
-  const [adminEmail, setAdminEmail] = useState('admin@briefzy.me');
+  const [adminEmail, setAdminEmail] = useState('admin@briefzy.web.id');
   const [adminPassword, setAdminPassword] = useState('');
   const [credentialsError, setCredentialsError] = useState('');
   const [twoFactorCode, setTwoFactorCode] = useState('');
@@ -152,13 +152,15 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const [isFetchingYoutube, setIsFetchingYoutube] = useState(false);
   const [isFetchingCover, setIsFetchingCover] = useState(false);
   const [coverIsCustom, setCoverIsCustom] = useState(false);
-  // Native translations (es/de/fr/ja) saved together with the article
-  type TransLang = 'es' | 'de' | 'fr' | 'ja';
+  // Native translations (es/de/fr/ja/id/ar) saved together with the article
+  type TransLang = 'es' | 'de' | 'fr' | 'ja' | 'id' | 'ar';
   const TRANS_LANGS: { code: TransLang; label: string }[] = [
     { code: 'es', label: '🇪🇸 Español' },
     { code: 'de', label: '🇩🇪 Deutsch' },
     { code: 'fr', label: '🇫🇷 Français' },
     { code: 'ja', label: '🇯🇵 日本語' },
+    { code: 'id', label: '🇮🇩 Bahasa Indonesia' },
+    { code: 'ar', label: '🇸🇦 العربية' },
   ];
   const [translations, setTranslations] = useState<Partial<Record<TransLang, LocalizedArticleFields>>>({});
   const [isTranslating, setIsTranslating] = useState(false);
@@ -404,7 +406,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     if (art.translations && Object.keys(art.translations).length) {
       // Built-in outline writer already produced native es/de/fr/ja versions.
       setTranslations(art.translations);
-      setTranslateStatus('Translations ready: 🇪🇸 🇩🇪 🇫🇷 🇯🇵 (saved when you publish).');
+      setTranslateStatus('Translations ready: 🇪🇸 🇩🇪 🇫🇷 🇯🇵 🇮🇩 🇸🇦 (saved when you publish).');
     } else {
       // Gemini article: translate it for real, chapter by chapter.
       setTranslations({});
@@ -429,7 +431,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       })
       .filter((f) => f.question && f.answer);
 
-  // Translate the given English article into es/de/fr/ja with Gemini, one language per request.
+  // Translate the given English article into es/de/fr/ja/id/ar with Gemini, one language per request.
   const translateAllLanguages = async (src: { title: string; metaDescription: string; keyTakeaways: string[]; faqs: { question: string; answer: string }[]; content: string }) => {
     if (!src.content.trim()) return;
     setIsTranslating(true);
@@ -437,7 +439,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     const failed: string[] = [];
     let needsKey = false;
     for (const { code, label } of TRANS_LANGS) {
-      setTranslateStatus(`Translating to ${label}… (${Object.keys(next).length + failed.length + 1}/4)`);
+      setTranslateStatus(`Translating to ${label}… (${Object.keys(next).length + failed.length + 1}/6)`);
       try {
         const res = await adminFetch('/api/seo/translate-article', {
           method: 'POST',
@@ -459,10 +461,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     setIsTranslating(false);
     setTranslateStatus(
       needsKey
-        ? 'Auto-translation needs GEMINI_API_KEY on the server. Without it, only the built-in outline writer can produce es/de/fr/ja versions.'
+        ? 'Auto-translation needs GEMINI_API_KEY on the server. Without it, only the built-in outline writer can produce es/de/fr/ja/id/ar versions.'
         : failed.length
-        ? `Translated ${Object.keys(next).length}/4 languages. Failed: ${failed.join(', ')}. Press "Translate" to retry.`
-        : 'Translations ready: 🇪🇸 🇩🇪 🇫🇷 🇯🇵 (saved when you publish).'
+        ? `Translated ${Object.keys(next).length}/6 languages. Failed: ${failed.join(', ')}. Press "Translate" to retry.`
+        : 'Translations ready: 🇪🇸 🇩🇪 🇫🇷 🇯🇵 🇮🇩 🇸🇦 (saved when you publish).'
     );
   };
 
@@ -1036,7 +1038,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     setBackupStatus('backing-up');
     setTimeout(() => {
       const backupData = {
-        app: 'Briefzy Media (briefzy.me)',
+        app: 'Briefzy Media (briefzy.web.id)',
         timestamp: new Date().toISOString(),
         encryption: 'AES-256-GCM',
         articlesCount: articles.length,
@@ -1794,7 +1796,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         URL Permalink Slug
                       </label>
                       <div className="flex items-center gap-1 text-xs">
-                        <span className="text-slate-400 font-mono">https://briefzy.me/{slugify(category)}/</span>
+                        <span className="text-slate-400 font-mono">https://briefzy.web.id/{slugify(category)}/</span>
                         <input
                           type="text"
                           placeholder="autonomous-ai-agents-2026"
@@ -2317,7 +2319,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     Live Audience Trends & AdSense Monetization
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Real-time traffic metrics across Tier-1 territories for briefzy.me
+                    Real-time traffic metrics across Tier-1 territories for briefzy.web.id
                   </p>
                 </div>
                 <div className="flex items-center gap-2">

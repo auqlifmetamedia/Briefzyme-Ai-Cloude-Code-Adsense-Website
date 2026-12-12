@@ -159,11 +159,11 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({ teamMembers = [] }) =>
         <p className="text-sm text-slate-600 dark:text-slate-300 space-y-1">
           <span className="block">
             Editorial and corrections:{' '}
-            <a href="mailto:editorial@briefzy.me" className="bz-link">editorial@briefzy.me</a>
+            <a href="mailto:editorial@briefzy.web.id" className="bz-link">editorial@briefzy.web.id</a>
           </span>
           <span className="block">
             Privacy questions:{' '}
-            <a href="mailto:privacy@briefzy.me" className="bz-link">privacy@briefzy.me</a>
+            <a href="mailto:privacy@briefzy.web.id" className="bz-link">privacy@briefzy.web.id</a>
           </span>
         </p>
       </section>
