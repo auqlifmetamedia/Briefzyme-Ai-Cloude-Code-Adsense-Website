@@ -48,10 +48,11 @@ ${footerNav(cats)}
 }
 
 export function fallbackHome(all: Article[], cats: CategoryItem[]): string {
+  const latest = [...all].sort((a, b) => Date.parse(b.publishDate) - Date.parse(a.publishDate)).slice(0, 30);
   return `<main ${WRAP}>
 <h1>Briefzy – Practical Guides on AI Tools, Online Security &amp; Remote Work</h1>
 <p>Practical, plain-English guides on AI tools, online privacy and security, everyday tech, and remote work.</p>
-<h2>Latest articles</h2>${articleList(all.slice(0, 30), cats)}
+<h2>Latest articles</h2>${articleList(latest, cats)}
 ${footerNav(cats)}
 </main>`;
 }
